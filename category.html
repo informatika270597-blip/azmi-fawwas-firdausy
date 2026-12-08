@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jelajahi berbagai kategori berita BeritaKita: teknologi, pendidikan, dan olahraga.">
+    <meta name="theme-color" content="#351064">
+
+    <title>Kategori Berita — BeritaKita</title>
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. ROOT & RESET
+        ========================================= */
+
+        :root {
+            --purple: #6419b5;
+            --purple-dark: #351064;
+            --purple-deep: #21073f;
+            --purple-light: #eee3ff;
+            --yellow: #ffcb45;
+
+            --bg: #f8f7fb;
+            --white: #ffffff;
+            --text: #211b30;
+            --muted: #898397;
+            --border: #eeeaf4;
+
+            --shadow: 0 12px 35px rgba(42, 20, 75, .07);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1150px, 90%);
+            margin: auto;
+        }
+
+        /* =========================================
+           2. NAVBAR
+        ========================================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, .94);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(41, 7, 80, .035);
+        }
+
+        .navbar {
+            min-height: 78px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: var(--purple);
+            flex-shrink: 0;
+        }
+
+        .logo span {
+            color: var(--yellow);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        nav a {
+            position: relative;
+            padding: 11px 15px;
+            border-radius: 9px;
+            color: #6c6579;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--purple);
+            background: #f5efff;
+        }
+
+        nav a.active {
+            color: var(--purple);
+            background: var(--purple-light);
+        }
+
+        nav a.active::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 3px;
+            left: 15px;
+            bottom: 3px;
+            border-radius: 10px;
+            background: var(--yellow);
+        }
+
+        .nav-button {
+            color: white;
+            background: var(--purple);
+            padding: 12px 19px;
+        }
+
+        nav a.nav-button:hover {
+            color: white;
+            background: var(--purple-dark);
+        }
+
+        .menu-btn {
+            display: none;
+            width: 43px;
+            height: 43px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #f8f4ff;
+            color: var(--purple);
+            font-size: 23px;
+        }
+
+        /* =========================================
+           3. HERO SECTION
+        ========================================= */
+
+        .page-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 85px 0 95px;
+            color: white;
+
+            background:
+                radial-gradient(circle at 85% 15%, #8748c9 0, transparent 30%),
+                linear-gradient(120deg, #290750, #6419b5 72%, #7130bc);
+        }
+
+        .page-hero::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            right: -100px;
+            top: -180px;
+            border: 1px solid #ffffff25;
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 40px #ffffff08,
+                0 0 0 80px #ffffff05;
+        }
+
+        .page-hero::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            right: 32%;
+            bottom: -170px;
+            background: #ffffff0b;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 750px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 27px;
+            color: #d9c9eb;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--yellow);
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 15px;
+            margin-bottom: 23px;
+            color: var(--yellow);
+            background: #ffffff17;
+            border: 1px solid #ffffff25;
+            border-radius: 50px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-label span {
+            width: 7px;
+            height: 7px;
+            background: var(--yellow);
+            border-radius: 50%;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(36px, 5.5vw, 62px);
+            line-height: 1.16;
+            letter-spacing: -2.5px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--yellow);
+        }
+
+        .hero-content p {
+            max-width: 590px;
+            color: #e4d8f3;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .hero-bottom {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .hero-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 22px;
+            color: var(--purple-dark);
+            background: var(--yellow);
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .hero-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px #0002;
+        }
+
+        /* =========================================
+           4. QUICK INFORMATION
+        ========================================= */
+
+        .quick-info {
+            position: relative;
+            z-index: 5;
+            margin-top: -1px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 25px 0;
+        }
+
+        .quick-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 13px;
+            border-right: 1px solid var(--border);
+        }
+
+        .quick-item:last-child {
+            border-right: 0;
+        }
+
+        .quick-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--purple-light);
+            font-size: 19px;
+        }
+
+        .quick-item h3 {
+            color: var(--purple-dark);
+            font-size: 17px;
+            margin-bottom: 2px;
+        }
+
+        .quick-item p {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           5. GENERAL SECTION
+        ========================================= */
+
+        section {
+            scroll-margin-top: 90px;
+        }
+
+        .category-section {
+            padding: 75px 0 65px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-subtitle {
+            color: var(--purple);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            color: var(--purple-dark);
+            font-size: clamp(25px, 3vw, 34px);
+            letter-spacing: -1.2px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 9px;
+        }
+
+        /* =========================================
+           6. CATEGORY CARDS
+        ========================================= */
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            display: block;
+            padding: 27px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: .35s ease;
+        }
+
+        .category-card::before {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            right: -60px;
+            top: -60px;
+            background: var(--purple-light);
+            border-radius: 50%;
+            transition: .4s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            border-color: #c6a1f1;
+            box-shadow: var(--shadow);
+        }
+
+        .category-card:hover::before {
+            transform: scale(1.5);
+        }
+
+        .category-top {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .category-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            background: var(--purple-light);
+            border-radius: 15px;
+            font-size: 25px;
+        }
+
+        .category-number {
+            color: #a99db8;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .category-card h3 {
+            position: relative;
+            z-index: 1;
+            color: var(--purple-dark);
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .category-card p {
+            position: relative;
+            z-index: 1;
+            min-height: 45px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .category-footer {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 22px;
+            padding-top: 17px;
+            border-top: 1px solid var(--border);
+        }
+
+        .category-count {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .category-arrow {
+            color: var(--purple);
+            font-size: 12px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .category-card:hover .category-arrow {
+            transform: translateX(5px);
+        }
+
+        /* =========================================
+           7. NEWS SECTION
+        ========================================= */
+
+        .news-section {
+            padding: 75px 0 85px;
+            background: #f1eef7;
+        }
+
+        .news-top {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .news-count {
+            color: var(--muted);
+            background: white;
+            padding: 11px 16px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* =========================================
+           8. SEARCH BOX
+        ========================================= */
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 570px;
+            padding: 7px;
+            margin-bottom: 25px;
+            background: white;
+            border: 1px solid #e9e2f0;
+            border-radius: 12px;
+            transition: .3s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 4px #5712a510;
+        }
+
+        .search-icon {
+            padding-left: 12px;
+            color: var(--purple);
+            font-size: 17px;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 11px 5px;
+            color: var(--text);
+            background: transparent;
+            border: 0;
+            outline: none;
+            font-size: 12px;
+        }
+
+        .search-box input::placeholder {
+            color: #aaa4b5;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            color: white;
+            background: var(--purple);
+            border: 0;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .search-box button:hover {
+            background: var(--purple-dark);
+        }
+
+        /* =========================================
+           9. FILTER BUTTONS
+        ========================================= */
+
+        .filter-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            color: #726b80;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .filter-btn:hover {
+            color: var(--purple);
+            border-color: var(--purple);
+        }
+
+        .filter-btn.active {
+            color: white;
+            background: var(--purple);
+            border-color: var(--purple);
+            box-shadow: 0 5px 15px #6419b526;
+        }
+
+        /* =========================================
+           10. NEWS CARDS
+        ========================================= */
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .news-card {
+            overflow: hidden;
+            background: white;
+            border: 1px solid #eae5f1;
+            border-radius: 15px;
+            transition: .35s ease;
+            animation: fadeUp .55s both;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .news-image {
+            position: relative;
+            height: 210px;
+            overflow: hidden;
+            background: var(--purple-light);
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform .6s;
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.08);
+        }
+
+        .news-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 7px 12px;
+            color: var(--purple);
+            background: white;
+            border-radius: 50px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .news-info {
+            padding: 21px;
+        }
+
+        .news-date {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .news-info h3 {
+            color: var(--purple-dark);
+            font-size: 14px;
+            line-height: 1.65;
+            margin: 12px 0;
+            transition: .3s;
+        }
+
+        /* JUDUL BERITA BISA DIKLIK */
+        .news-info h3 a {
+            color: inherit;
+            text-decoration: none;
+            transition: color .3s ease;
+            cursor: pointer;
+        }
+
+        .news-info h3 a:hover,
+        .news-info h3 a:focus-visible {
+            color: var(--purple);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .news-card:hover .news-info h3 {
+            color: var(--purple);
+        }
+
+        .news-info p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .news-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--purple);
+            font-size: 11px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .read-more:hover {
+            gap: 12px;
+        }
+
+        .read-time {
+            color: #aaa4b5;
+            font-size: 10px;
+        }
+
+        /* =========================================
+           11. EMPTY STATE
+        ========================================= */
+
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 65px 20px;
+            text-align: center;
+            background: white;
+            border: 1px dashed #d8cce5;
+            border-radius: 15px;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: var(--purple-dark);
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* =========================================
+           12. INFORMATION BANNER
+        ========================================= */
+
+        .info-section {
+            padding: 70px 0;
+        }
+
+        .info-banner {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            padding: 38px 42px;
+            color: white;
+            background: linear-gradient(120deg, #351064, #6419b5);
+            border-radius: 20px;
+        }
+
+        .info-banner::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            right: -60px;
+            top: -130px;
+            border: 1px solid #ffffff25;
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px #ffffff08;
+        }
+
+        .info-text {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+        }
+
+        .info-text h2 {
+            font-size: clamp(21px, 3vw, 28px);
+            margin-bottom: 10px;
+        }
+
+        .info-text p {
+            color: #dfd2ed;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .info-button {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+            padding: 13px 20px;
+            color: var(--purple-dark);
+            background: var(--yellow);
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .info-button:hover {
+            transform: translateY(-4px);
+        }
+
+        /* =========================================
+           13. FOOTER
+        ========================================= */
+
+        footer {
+            padding: 55px 0 20px;
+            background: var(--purple-deep);
+            color: white;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: var(--yellow);
+        }
+
+        .footer-about p {
+            max-width: 360px;
+            color: #c9b9dc;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .footer-links h4 {
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .footer-links a {
+            display: block;
+            width: fit-content;
+            color: #c9b9dc;
+            font-size: 11px;
+            margin-bottom: 12px;
+            transition: .3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--yellow);
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 1px solid #ffffff20;
+            color: #b9a6cf;
+            font-size: 10px;
+        }
+
+        /* =========================================
+           14. ANIMATION
+        ========================================= */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           15. RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 900px) {
+            .categories,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-about {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                min-height: 68px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .menu-btn {
+                display: grid;
+                place-items: center;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 5px;
+                padding: 15px 5% 20px;
+                background: white;
+                border-top: 1px solid var(--border);
+                box-shadow: 0 12px 20px #29075012;
+                visibility: hidden;
+                opacity: 0;
+                transform: translateY(-10px);
+                pointer-events: none;
+                transition: .25s ease;
+            }
+
+            nav.show {
+                visibility: visible;
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+
+            nav a {
+                padding: 13px 15px;
+            }
+
+            .page-hero {
+                padding: 65px 0 75px;
+            }
+
+            .hero-content h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .quick-grid {
+                padding: 20px 0;
+            }
+
+            .quick-item {
+                flex-direction: column;
+                gap: 7px;
+                text-align: center;
+            }
+
+            .quick-item h3 {
+                font-size: 15px;
+            }
+
+            .quick-item p {
+                font-size: 9px;
+            }
+
+            .category-section,
+            .news-section {
+                padding: 55px 0;
+            }
+
+            .categories,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading,
+            .news-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .news-count {
+                align-self: flex-start;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .search-box button {
+                padding: 12px 15px;
+            }
+
+            .news-image {
+                height: 225px;
+            }
+
+            .info-section {
+                padding: 50px 0;
+            }
+
+            .info-banner {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 30px 25px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .footer-about {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .quick-item {
+                padding: 0 5px;
+            }
+
+            .quick-item h3 {
+                font-size: 13px;
+            }
+
+            .filter-btn {
+                padding: 9px 13px;
+                font-size: 10px;
+            }
+
+            .search-icon {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================
+         NAVBAR
+    ========================================= -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                Berita<span>Kita.</span>
+            </a>
+
+            <button
+                class="menu-btn"
+                id="menuBtn"
+                type="button"
+                aria-label="Buka menu"
+                aria-expanded="false"
+                aria-controls="nav">
+                ☰
+            </button>
+
+            <nav id="nav" aria-label="Navigasi utama">
+                <a href="index.html">Home</a>
+                <a href="category.html" class="active" aria-current="page">Category</a>
+                <a href="article.html">Article</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#berita" class="nav-button">Baca Berita ↗</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- =========================================
+         HERO
+    ========================================= -->
+
+    <section class="page-hero">
+        <div class="container hero-content">
+
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>›</span>
+                <span>Category</span>
+            </div>
+
+            <div class="hero-label">
+                <span></span>
+                EXPLORE OUR CATEGORIES
+            </div>
+
+            <h1>
+                Temukan Berita<br>
+                <span>Sesuai Minatmu.</span>
+            </h1>
+
+            <p>
+                Dari inovasi teknologi hingga prestasi olahraga,
+                temukan berbagai informasi menarik yang membuka
+                wawasan dan memberikan sudut pandang baru.
+            </p>
+
+            <div class="hero-bottom">
+                <a href="#kategori" class="hero-link">
+                    Jelajahi Kategori ↓
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================================
+         QUICK INFORMATION
+    ========================================= -->
+
+    <div class="quick-info">
+        <div class="container quick-grid">
+
+            <div class="quick-item">
+                <div class="quick-icon">📰</div>
+                <div>
+                    <h3>5+</h3>
+                    <p>Artikel Berita</p>
+                </div>
+            </div>
+
+            <div class="quick-item">
+                <div class="quick-icon">📂</div>
+                <div>
+                    <h3>3</h3>
+                    <p>Kategori Pilihan</p>
+                </div>
+            </div>
+
+            <div class="quick-item">
+                <div class="quick-icon">🌐</div>
+                <div>
+                    <h3>24/7</h3>
+                    <p>Akses Informasi</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- =========================================
+         CATEGORY SECTION
+    ========================================= -->
+
+    <section class="category-section" id="kategori">
+        <div class="container reveal">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-subtitle">DISCOVER YOUR INTEREST</div>
+                    <h2 class="section-title">Jelajahi Kategori</h2>
+                    <p class="section-description">
+                        Pilih topik favorit dan temukan informasi yang menarik untukmu.
+                    </p>
+                </div>
+            </div>
+
+            <div class="categories">
+
+                <!-- TEKNOLOGI -->
+                <a href="#berita" class="category-card" data-select-category="Teknologi">
+
+                    <div class="category-top">
+                        <div class="category-icon">💻</div>
+                        <span class="category-number">01 / 03</span>
+                    </div>
+
+                    <h3>Teknologi</h3>
+
+                    <p>
+                        Mengenal perkembangan teknologi, inovasi digital,
+                        sains, dan berbagai penemuan masa depan.
+                    </p>
+
+                    <div class="category-footer">
+                        <span class="category-count">1 Artikel tersedia</span>
+                        <span class="category-arrow">Jelajahi →</span>
+                    </div>
+
+                </a>
+
+                <!-- PENDIDIKAN -->
+                <a href="#berita" class="category-card" data-select-category="Pendidikan">
+
+                    <div class="category-top">
+                        <div class="category-icon">📚</div>
+                        <span class="category-number">02 / 03</span>
+                    </div>
+
+                    <h3>Pendidikan</h3>
+
+                    <p>
+                        Informasi dunia pendidikan, prestasi pelajar,
+                        kreativitas, dan perkembangan generasi muda.
+                    </p>
+
+                    <div class="category-footer">
+                        <span class="category-count">1 Artikel tersedia</span>
+                        <span class="category-arrow">Jelajahi →</span>
+                    </div>
+
+                </a>
+
+                <!-- OLAHRAGA -->
+                <a href="#berita" class="category-card" data-select-category="Olahraga">
+
+                    <div class="category-top">
+                        <div class="category-icon">⚽</div>
+                        <span class="category-number">03 / 03</span>
+                    </div>
+
+                    <h3>Olahraga</h3>
+
+                    <p>
+                        Berbagai kabar kompetisi, atlet, prestasi,
+                        dan perkembangan dunia olahraga.
+                    </p>
+
+                    <div class="category-footer">
+                        <span class="category-count">3 Artikel tersedia</span>
+                        <span class="category-arrow">Jelajahi →</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================================
+         NEWS SECTION
+    ========================================= -->
+
+    <section class="news-section" id="berita">
+        <div class="container reveal">
+
+            <div class="news-top">
+                <div>
+                    <div class="section-subtitle">LATEST UPDATES</div>
+                    <h2 class="section-title">Jelajahi Berita</h2>
+                    <p class="section-description">
+                        Temukan artikel berdasarkan topik yang ingin kamu baca.
+                    </p>
+                </div>
+
+                <div class="news-count" id="newsCount" aria-live="polite">
+                    Memuat berita...
+                </div>
+            </div>
+
+            <!-- SEARCH -->
+            <form class="search-box" id="searchForm">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Cari judul atau isi berita..."
+                    aria-label="Cari berita">
+
+                <button type="submit">Cari ↗</button>
+
+            </form>
+
+            <!-- FILTER -->
+            <div class="filter-list" aria-label="Filter kategori">
+
+                <button class="filter-btn active" data-category="Semua" aria-pressed="true">
+                    Semua Berita
+                </button>
+
+                <button class="filter-btn" data-category="Teknologi" aria-pressed="false">
+                    💻 Teknologi
+                </button>
+
+                <button class="filter-btn" data-category="Pendidikan" aria-pressed="false">
+                    📚 Pendidikan
+                </button>
+
+                <button class="filter-btn" data-category="Olahraga" aria-pressed="false">
+                    ⚽ Olahraga
+                </button>
+
+            </div>
+
+            <!-- NEWS GRID -->
+            <div class="news-grid" id="newsGrid"></div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================================
+         INFORMATION BANNER
+    ========================================= -->
+
+    <section class="info-section">
+        <div class="container">
+
+            <div class="info-banner reveal">
+
+                <div class="info-text">
+                    <h2>Informasi Membuka Wawasan.</h2>
+                    <p>
+                        Terus ikuti berbagai perkembangan dan temukan
+                        cerita menarik dari beragam bidang bersama BeritaKita.
+                    </p>
+                </div>
+
+                <a href="index.html" class="info-button">
+                    Kembali ke Home →
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        Berita<span>Kita.</span>
+                    </div>
+
+                    <p>
+                        BeritaKita merupakan portal berita digital yang
+                        menghadirkan informasi seputar teknologi, pendidikan,
+                        olahraga, dan berbagai perkembangan lainnya.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <a href="index.html">Home</a>
+                    <a href="category.html">Category</a>
+                    <a href="article.html">Article</a>
+                    <a href="about.html">About Us</a>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Kategori</h4>
+                    <a href="#berita" data-footer-category="Teknologi">Teknologi</a>
+                    <a href="#berita" data-footer-category="Pendidikan">Pendidikan</a>
+                    <a href="#berita" data-footer-category="Olahraga">Olahraga</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="year"></span> BeritaKita. All Rights Reserved.</p>
+                <p>Designed with ♥ for better information.</p>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+        // =====================================
+        // 1. DATA BERITA
+        // =====================================
+
+        const articles = [
+
+            {
+                id: 1,
+                title: "KSTI 2026: Mendorong Inovasi Sains dan Teknologi Indonesia",
+                category: "Teknologi",
+                date: "11 November 2026",
+                image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000",
+                description: "Perkembangan sains dan teknologi menjadi salah satu bagian penting dalam mendorong kemajuan Indonesia."
+            },
+
+            {
+                id: 2,
+                title: "ImajiNation 2026: Ribuan Pelajar Indonesia Unjuk Kreativitas Digital",
+                category: "Pendidikan",
+                date: "3 November 2026",
+                image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000",
+                description: "Kreativitas digital menjadi ruang bagi pelajar untuk mengembangkan ide dan kemampuan."
+            },
+
+            {
+                id: 3,
+                title: "PLN Electric Run 2026 Diikuti Ribuan Pelari",
+                category: "Olahraga",
+                date: "10 November 2026",
+                image: "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=1000",
+                description: "Ajang olahraga lari menjadi salah satu kegiatan yang menarik perhatian masyarakat."
+            },
+
+            {
+                id: 4,
+                title: "PON Pantai 2026 Siap Digelar, Ribuan Peserta Ikut Berkompetisi",
+                category: "Olahraga",
+                date: "11 November 2026",
+                image: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=1000",
+                description: "Kompetisi olahraga pantai menjadi ajang bagi atlet untuk menunjukkan kemampuan."
+            },
+
+            {
+                id: 5,
+                title: "Prestasi Timnas Padel Putri Indonesia di Tingkat Dunia",
+                category: "Olahraga",
+                date: "10 November 2026",
+                image: "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=1000",
+                description: "Olahraga padel semakin dikenal dan berkembang di berbagai negara."
+            }
+
+        ];
+
+
+        // =====================================
+        // 2. ELEMENT WEBSITE
+        // =====================================
+
+        const newsGrid = document.getElementById("newsGrid");
+        const searchInput = document.getElementById("searchInput");
+        const searchForm = document.getElementById("searchForm");
+        const newsCount = document.getElementById("newsCount");
+
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const categoryCards = document.querySelectorAll("[data-select-category]");
+        const footerCategoryLinks = document.querySelectorAll("[data-footer-category]");
+
+
+        // =====================================
+        // 3. FILTER STATE
+        // =====================================
+
+        let activeCategory = "Semua";
+        let searchKeyword = "";
+
+
+        // =====================================
+        // 4. MEMBUAT KARTU BERITA
+        // =====================================
+
+        function createNewsCard(article, index) {
+
+            const card = document.createElement("article");
+            card.className = "news-card";
+            card.style.animationDelay = `${index * 100}ms`;
+
+            // GAMBAR BERITA
+            const imageBox = document.createElement("div");
+            imageBox.className = "news-image";
+
+            const image = document.createElement("img");
+            image.src = article.image;
+            image.alt = article.title;
+            image.loading = "lazy";
+
+            image.onerror = function () {
+                imageBox.style.background = "#eee3ff";
+                image.style.display = "none";
+            };
+
+            const badge = document.createElement("span");
+            badge.className = "news-category";
+            badge.textContent = article.category;
+
+            imageBox.append(image, badge);
+
+            // INFORMASI BERITA
+            const info = document.createElement("div");
+            info.className = "news-info";
+
+            const date = document.createElement("span");
+            date.className = "news-date";
+            date.textContent = "◷ " + article.date;
+
+            // JUDUL BERITA DAPAT DIKLIK
+            const title = document.createElement("h3");
+
+            const titleLink = document.createElement("a");
+
+            titleLink.href =
+                `article.html?id=${encodeURIComponent(article.id)}`;
+
+            titleLink.textContent = article.title;
+
+            titleLink.setAttribute(
+                "aria-label",
+                `Baca artikel: ${article.title}`
+            );
+
+            title.appendChild(titleLink);
+
+            // DESKRIPSI BERITA
+            const description = document.createElement("p");
+            description.textContent = article.description;
+
+            // BAGIAN BAWAH KARTU
+            const bottom = document.createElement("div");
+            bottom.className = "news-bottom";
+
+            const link = document.createElement("a");
+
+            link.href =
+                `article.html?id=${encodeURIComponent(article.id)}`;
+
+            link.className = "read-more";
+            link.textContent = "Baca Selengkapnya →";
+
+            const readTime = document.createElement("span");
+            readTime.className = "read-time";
+            readTime.textContent = "Artikel";
+
+            bottom.append(link, readTime);
+
+            info.append(
+                date,
+                title,
+                description,
+                bottom
+            );
+
+            card.append(
+                imageBox,
+                info
+            );
+
+            return card;
+        }
+
+
+        // =====================================
+        // 5. RENDER BERITA
+        // =====================================
+
+        function renderNews() {
+
+            const keyword = searchKeyword.toLowerCase();
+
+            const filteredArticles = articles.filter(article => {
+
+                const matchCategory =
+                    activeCategory === "Semua" ||
+                    article.category === activeCategory;
+
+                const searchableText =
+                    `${article.title} ${article.category} ${article.description}`;
+
+                const matchSearch =
+                    searchableText.toLowerCase().includes(keyword);
+
+                return matchCategory && matchSearch;
+
+            });
+
+            // UPDATE JUMLAH BERITA
+            newsCount.textContent =
+                `${filteredArticles.length} berita ditemukan`;
+
+            // BERSIHKAN BERITA SEBELUMNYA
+            newsGrid.replaceChildren();
+
+            // JIKA TIDAK ADA BERITA
+            if (filteredArticles.length === 0) {
+
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+
+                const icon = document.createElement("div");
+                icon.className = "empty-icon";
+                icon.textContent = "🔎";
+
+                const heading = document.createElement("h3");
+                heading.textContent = "Berita Tidak Ditemukan";
+
+                const paragraph = document.createElement("p");
+                paragraph.textContent =
+                    "Coba gunakan kata kunci atau kategori lainnya.";
+
+                empty.append(icon, heading, paragraph);
+                newsGrid.appendChild(empty);
+
+                return;
+            }
+
+            // TAMPILKAN BERITA
+            filteredArticles.forEach((article, index) => {
+
+                newsGrid.appendChild(
+                    createNewsCard(article, index)
+                );
+
+            });
+
+        }
+
+
+        // =====================================
+        // 6. SET KATEGORI
+        // =====================================
+
+        function setCategory(category) {
+
+            activeCategory = category;
+
+            filterButtons.forEach(button => {
+
+                const isActive =
+                    button.dataset.category === category;
+
+                button.classList.toggle("active", isActive);
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(isActive)
+                );
+
+            });
+
+            renderNews();
+
+        }
+
+
+        // =====================================
+        // 7. FILTER BUTTON
+        // =====================================
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                setCategory(button.dataset.category);
+
+            });
+
+        });
+
+
+        // =====================================
+        // 8. CATEGORY CARD
+        // =====================================
+
+        categoryCards.forEach(card => {
+
+            card.addEventListener("click", () => {
+
+                const category = card.dataset.selectCategory;
+
+                setCategory(category);
+
+            });
+
+        });
+
+
+        // =====================================
+        // 9. SEARCH BERITA
+        // =====================================
+
+        searchForm.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            searchKeyword = searchInput.value.trim();
+
+            renderNews();
+
+        });
+
+        searchInput.addEventListener("input", () => {
+
+            searchKeyword = searchInput.value.trim();
+
+            renderNews();
+
+        });
+
+
+        // =====================================
+        // 10. URL CATEGORY PARAMETER
+        // =====================================
+
+        const urlParams =
+            new URLSearchParams(window.location.search);
+
+        const selectedCategory =
+            urlParams.get("category");
+
+        const validCategories = [
+            "Teknologi",
+            "Pendidikan",
+            "Olahraga"
+        ];
+
+        if (validCategories.includes(selectedCategory)) {
+
+            setCategory(selectedCategory);
+
+            setTimeout(() => {
+
+                document.getElementById("berita").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }, 300);
+
+        } else {
+
+            renderNews();
+
+        }
+
+
+        // =====================================
+        // 11. FOOTER CATEGORY
+        // =====================================
+
+        footerCategoryLinks.forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                setCategory(link.dataset.footerCategory);
+
+            });
+
+        });
+
+
+        // =====================================
+        // 12. MOBILE NAVBAR
+        // =====================================
+
+        const menuBtn = document.getElementById("menuBtn");
+        const nav = document.getElementById("nav");
+
+        function toggleMenu() {
+
+            const isOpen = nav.classList.toggle("show");
+
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+
+            menuBtn.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuBtn.setAttribute(
+                "aria-label",
+                isOpen ? "Tutup menu" : "Buka menu"
+            );
+
+        }
+
+        function closeMenu() {
+
+            nav.classList.remove("show");
+
+            menuBtn.textContent = "☰";
+
+            menuBtn.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menuBtn.setAttribute(
+                "aria-label",
+                "Buka menu"
+            );
+
+        }
+
+        menuBtn.addEventListener("click", toggleMenu);
+
+        nav.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", closeMenu);
+
+        });
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+
+        });
+
+        window.addEventListener("resize", () => {
+
+            if (window.innerWidth > 700) {
+                closeMenu();
+            }
+
+        });
+
+
+        // =====================================
+        // 13. SCROLL REVEAL
+        // =====================================
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+
+            const observer = new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12
+            });
+
+            revealElements.forEach(element => {
+                observer.observe(element);
+            });
+
+        } else {
+
+            revealElements.forEach(element => {
+                element.classList.add("visible");
+            });
+
+        }
+
+
+        // =====================================
+        // 14. FOOTER YEAR
+        // =====================================
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+    </script>
+
+</body>
+</html>
